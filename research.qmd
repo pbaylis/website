@@ -56,7 +56,7 @@ toc: true
   - [NBER Working Paper (September 2026)](https://www.nber.org/papers/w35764) $\cdot$ [J-PAL blog post](https://www.povertyactionlab.org/blog/5-10-24/building-research-partnerships-address-wildfire-risk-jackson-county-oregon)
 
 - The Distribution and Consequences of Natural Disasters: Evidence from U.S. Wildfire Victims (with Judson Boomhower, Jonathan M. Colmer, and John L. Voorheis)
-  - [NBER Working Paper (August 2026)](https://www.nber.org/papers/w35675) $\cdot$ [UCSD Today](https://today.ucsd.edu/story/wildfire-losses-have-lasting-economic-consequences-for-homeowners)
+  - [NBER Working Paper (August 2026)](https://www.nber.org/papers/w35675) $\cdot$ [NBER Digest](https://www.nber.org/digest/202612/income-loss-following-destructive-us-wildfires) $\cdot$ [UCSD Today](https://today.ucsd.edu/story/wildfire-losses-have-lasting-economic-consequences-for-homeowners)
 
 - Heat Adaptation in Distance Running 
   - [Working Paper](/pdf/running-hot.pdf) $\cdot$ [SSRN Working Paper (June 2026)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6906780) $\cdot$ [SWAP podcast (25 min mark)](https://open.spotify.com/episode/03z15CEvIHJUSfTx85xdIg)
@@ -68,8 +68,6 @@ toc: true
   - [Working Paper](/pdf/masks.pdf)
 
 ## Selected work in progress
-
-- The Distribution and Consequences of Disaster Property Losses: Evidence from Tax Returns of Wildfire Victims (with Judson Boomhower, Jonathan Colmer and John Voorheis)
 
 - Labor Lock-in in the Fossil Fuel Industry (with Eva Lyubich and Katherine Wagner)
 
