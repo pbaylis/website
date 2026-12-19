@@ -7,13 +7,12 @@ toc: true
 ## Working papers
 
 ::: {.paper}
-**Incentivizing Self-Protection from Wildfires**
-[with Judson Boomhower, Bob Horton, and Chris Mulverhill]{.meta}
-[NBER Working Paper (September 2026)](https://www.nber.org/papers/w35764) · [J-PAL blog post](https://www.povertyactionlab.org/blog/5-10-24/building-research-partnerships-address-wildfire-risk-jackson-county-oregon)
+**Heat Adaptation in Distance Running**
+[Working Paper (Dec 2026)](/pdf/running-hot.pdf) · [SSRN Working Paper (Dec 2026)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6906780) · [SWAP podcast (25 min mark)](https://open.spotify.com/episode/03z15CEvIHJUSfTx85xdIg)
 
 <details class="abstract"><summary>Abstract</summary>
 
-Losses from natural disasters can be mitigated through investments in property protection, yet adoption of low-cost risk-reducing measures remains low. In wildfire-exposed areas, managing vegetation and other fuels next to homes decreases structure vulnerability, but few properties comply with best practices despite widespread outreach efforts. We report on two randomized field experiments that incentivized thousands of Oregon homeowners to participate in pre-existing fire department programs to reduce wildfire risk. Across both experiments, financial incentives of \$100 to \$500 resulted in up to 12% of homeowners scheduling free defensible space assessments, while information-only approaches achieved assessment takeup rates of 3% at most. Responses to subsidies are largest among owners of more valuable homes, while baseline wildfire risk does not predict responsiveness. On-the-ground and remotely-sensed measures of vegetation provide noisy estimates of treatment effects on endline vegetation. Finally, we consider the extent to which the estimated behavioral elasticities from these experiments might shed light on potential homeowner responses to pricing of wildfire risk reductions in home insurance premiums, a practice that is becoming more common due to technological and regulatory changes.
+Does recent exposure to hot temperatures blunt the effects of future shocks? I examine whether runners adapt to heat stress using 1.1 million distance running race performances. This unique setting allows me to distinguish the impact of recent weather from cross-sectional differences in resilience. The race-day heat penalty is smallest among runners who experienced more hot days during the six weeks before their race, and faster runners absorb the effects of training heat more effectively. About half of the hot race performance gap between runners from hotter versus cooler areas can be explained by differences in recent heat.
 
 </details>
 
@@ -33,16 +32,18 @@ The economic burden of natural disasters is shaped by who is exposed, who experi
 :::
 
 ::: {.paper}
-**Heat Adaptation in Distance Running**
-[Working Paper (Dec 2026)](/pdf/running-hot.pdf) · [SSRN Working Paper (Dec 2026)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6906780) · [SWAP podcast (25 min mark)](https://open.spotify.com/episode/03z15CEvIHJUSfTx85xdIg)
+**Incentivizing Self-Protection from Wildfires**
+[with Judson Boomhower, Bob Horton, and Chris Mulverhill]{.meta}
+[NBER Working Paper (September 2026)](https://www.nber.org/papers/w35764) · [J-PAL blog post](https://www.povertyactionlab.org/blog/5-10-24/building-research-partnerships-address-wildfire-risk-jackson-county-oregon)
 
 <details class="abstract"><summary>Abstract</summary>
 
-Does recent exposure to hot temperatures blunt the effects of future shocks? I examine whether runners adapt to heat stress using 1.1 million distance running race performances. This unique setting allows me to distinguish the impact of recent weather from cross-sectional differences in resilience. The race-day heat penalty is smallest among runners who experienced more hot days during the six weeks before their race, and faster runners absorb the effects of training heat more effectively. About half of the hot race performance gap between runners from hotter versus cooler areas can be explained by differences in recent heat.
+Losses from natural disasters can be mitigated through investments in property protection, yet adoption of low-cost risk-reducing measures remains low. In wildfire-exposed areas, managing vegetation and other fuels next to homes decreases structure vulnerability, but few properties comply with best practices despite widespread outreach efforts. We report on two randomized field experiments that incentivized thousands of Oregon homeowners to participate in pre-existing fire department programs to reduce wildfire risk. Across both experiments, financial incentives of \$100 to \$500 resulted in up to 12% of homeowners scheduling free defensible space assessments, while information-only approaches achieved assessment takeup rates of 3% at most. Responses to subsidies are largest among owners of more valuable homes, while baseline wildfire risk does not predict responsiveness. On-the-ground and remotely-sensed measures of vegetation provide noisy estimates of treatment effects on endline vegetation. Finally, we consider the extent to which the estimated behavioral elasticities from these experiments might shed light on potential homeowner responses to pricing of wildfire risk reductions in home insurance premiums, a practice that is becoming more common due to technological and regulatory changes.
 
 </details>
 
 :::
+
 
 ::: {.paper}
 **Does Time Shift Behavior? The Clock- vs. Solar-time Tradeoff**
