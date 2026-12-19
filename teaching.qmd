@@ -4,17 +4,24 @@ title: "Teaching"
 
 ::: {.paper}
 **ECON 371: Economics of the environment**
-[Syllabus](pdf/ECON-371-syllabus-2023.pdf)
+[Syllabus](pdf/ECON-371-syllabus-2025.pdf)
 
 [**Registration note:** Sadly, this course is often full and I am unable to make individual exceptions to add students. If this a required course for graduation please get in touch with the Economics Undergraduate Administrative Assistant ([contact](https://economics.ubc.ca/people/staff/)). Otherwise, some drops do occur early in the term so please keep an eye on registration.]{.meta}
 :::
 
 ::: {.paper}
+**ECON 493: Advanced empirical methods for international economics**
+[Syllabus](pdf/ECON-493-syllabus-2026.pdf)
+:::
+
+::: {.paper}
 **ECON 494: Seminar in environmental economics**
+[(Not currently teaching)]{.meta}
 [Syllabus](pdf/ECON-494-syllabus-2023.pdf)
 :::
 
 ::: {.paper}
 **ECON 573: Graduate environmental economics**
-[Syllabus](pdf/ECON-573-syllabus-2023.pdf)
+[(Not currently teaching)]{.meta}
+[Syllabus](pdf/ECON-573-syllabus-2025.pdf)
 :::
