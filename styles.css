@@ -1,1 +1,38 @@
 /* css styles */
+
+/* ---- Home ---- */
+.headshot {
+  float: right;
+  max-width: 40%;
+  margin: 0 0 1rem 1.5rem;
+}
+
+/* ---- Grey secondary text (authors, journals, notes) ---- */
+.meta {
+  display: block;
+  color: #6c757d;
+  font-size: 0.92em;
+}
+
+/* ---- Entries on Research and Teaching ---- */
+.paper {
+  margin: 0 0 1.4rem 0;
+  line-height: 1.45;
+}
+.paper p { margin-bottom: 0.25rem; }
+.paper > p:first-child > strong:first-child { display: block; font-weight: 600; }
+.paper .meta { margin-bottom: 0.15rem; }
+.paper a { text-decoration: none; }
+.paper a:hover { text-decoration: underline; }
+
+/* Collapsible Abstract / Selected media toggles sit side by side when closed */
+.paper details { font-size: 0.9em; margin-top: 0.2rem; }
+.paper details:not([open]) { display: inline-block; margin-right: 1.2rem; }
+.paper summary { color: #6c757d; cursor: pointer; }
+.paper details[open] summary { margin-bottom: 0.25rem; }
+.paper details.abstract[open] p,
+.paper details.abstract[open] ul {
+  border-left: 3px solid #dee2e6;
+  padding-left: 0.8rem;
+  color: #343a40;
+}
