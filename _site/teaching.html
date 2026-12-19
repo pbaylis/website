@@ -73,35 +73,6 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script data-goatcounter="https://patrickbaylis.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -190,15 +161,19 @@ window.Quarto = {
 </header>
 
 
-<!-- TODO: How to refer to static files? -->
-<ul>
-<li><p>ECON 371: Economics of the environment <span class="math inline">\(\cdot\)</span> <a href="pdf/ECON-371-syllabus-2023.pdf">Syllabus</a></p>
-<ul>
-<li><strong>Registration note:</strong> Sadly, this course is often full and I am unable to make individual exceptions to add students. If this a required course for graduation please get in touch with the Economics Undergraduate Administrative Assistant (<a href="https://economics.ubc.ca/people/staff/">contact</a>). Otherwise, some drops do occur early in the term so please keep an eye on registration.</li>
-</ul></li>
-<li><p>ECON 494: Seminar in environmental economics <span class="math inline">\(\cdot\)</span> <a href="pdf/ECON-494-syllabus-2023.pdf">Syllabus</a></p></li>
-<li><p>ECON 573: Graduate environmental economics <span class="math inline">\(\cdot\)</span> <a href="pdf/ECON-573-syllabus-2023.pdf">Syllabus</a></p></li>
-</ul>
+<div class="paper">
+<p><strong>ECON 371: Economics of the environment</strong> <a href="pdf/ECON-371-syllabus-2025.pdf">Syllabus</a></p>
+<p><span class="meta"><strong>Registration note:</strong> Sadly, this course is often full and I am unable to make individual exceptions to add students. If this a required course for graduation please get in touch with the Economics Undergraduate Administrative Assistant (<a href="https://economics.ubc.ca/people/staff/">contact</a>). Otherwise, some drops do occur early in the term so please keep an eye on registration.</span></p>
+</div>
+<div class="paper">
+<p><strong>ECON 493: Advanced empirical methods for international economics</strong> <a href="pdf/ECON-493-syllabus-2026.pdf">Syllabus</a></p>
+</div>
+<div class="paper">
+<p><strong>ECON 494: Seminar in environmental economics</strong> <span class="meta">(Not currently teaching)</span> <a href="pdf/ECON-494-syllabus-2023.pdf">Syllabus</a></p>
+</div>
+<div class="paper">
+<p><strong>ECON 573: Graduate environmental economics</strong> <span class="meta">(Not currently teaching)</span> <a href="pdf/ECON-573-syllabus-2025.pdf">Syllabus</a></p>
+</div>
 
 
 

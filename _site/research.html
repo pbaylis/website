@@ -73,35 +73,6 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script data-goatcounter="https://patrickbaylis.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -201,110 +172,243 @@ window.Quarto = {
 
 <section id="working-papers" class="level2">
 <h2 class="anchored" data-anchor-id="working-papers">Working papers</h2>
-<ul>
-<li>Incentivizing Self-Protection from Wildfires (with Judson Boomhower, Bob Horton, and Chris Mulverhill)
-<ul>
-<li><a href="https://www.nber.org/papers/w35764">NBER Working Paper (September 2026)</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.povertyactionlab.org/blog/5-10-24/building-research-partnerships-address-wildfire-risk-jackson-county-oregon">J-PAL blog post</a></li>
-</ul></li>
-<li>The Distribution and Consequences of Natural Disasters: Evidence from U.S. Wildfire Victims (with Judson Boomhower, Jonathan M. Colmer, and John L. Voorheis)
-<ul>
-<li><a href="https://www.nber.org/papers/w35675">NBER Working Paper (August 2026)</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nber.org/digest/202612/income-loss-following-destructive-us-wildfires">NBER Digest</a> <span class="math inline">\(\cdot\)</span> <a href="https://today.ucsd.edu/story/wildfire-losses-have-lasting-economic-consequences-for-homeowners">UCSD Today</a></li>
-</ul></li>
-<li>Heat Adaptation in Distance Running
-<ul>
-<li><a href="./pdf/running-hot.pdf">Working Paper (Dec 2026)</a> <span class="math inline">\(\cdot\)</span> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6906780">SSRN Working Paper (Dec 2026)</a> <span class="math inline">\(\cdot\)</span> <a href="https://open.spotify.com/episode/03z15CEvIHJUSfTx85xdIg">SWAP podcast (25 min mark)</a></li>
-</ul></li>
-<li>Does Time Shift Behavior? The Clock- vs.&nbsp;Solar-time Tradeoff (with Severin Borenstein and Ed Rubin, under revision at the <em>Journal of Economic Behavior &amp; Organization</em>)
-<ul>
-<li><a href="./pdf/time-behavior.pdf">Working Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nber.org/papers/w30999">NBER Working Paper (March 2023)</a> <span class="math inline">\(\cdot\)</span> <a href="https://energyathaas.wordpress.com/2023/03/06/does-anybody-really-care-what-time-it-is/">Blog post</a></li>
-</ul></li>
-<li>Is the Demand for Clean Air Too Low? Experimental Evidence from Delhi (with Michael Greenstone, Kenneth Lee, and Harshil Sahai)
-<ul>
-<li><a href="./pdf/masks.pdf">Working Paper</a></li>
-</ul></li>
-</ul>
+<div class="paper">
+<p><strong>Incentivizing Self-Protection from Wildfires</strong> <span class="meta">with Judson Boomhower, Bob Horton, and Chris Mulverhill</span> <a href="https://www.nber.org/papers/w35764">NBER Working Paper (September 2026)</a> · <a href="https://www.povertyactionlab.org/blog/5-10-24/building-research-partnerships-address-wildfire-risk-jackson-county-oregon">J-PAL blog post</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Losses from natural disasters can be mitigated through investments in property protection, yet adoption of low-cost risk-reducing measures remains low. In wildfire-exposed areas, managing vegetation and other fuels next to homes decreases structure vulnerability, but few properties comply with best practices despite widespread outreach efforts. We report on two randomized field experiments that incentivized thousands of Oregon homeowners to participate in pre-existing fire department programs to reduce wildfire risk. Across both experiments, financial incentives of $100 to $500 resulted in up to 12% of homeowners scheduling free defensible space assessments, while information-only approaches achieved assessment takeup rates of 3% at most. Responses to subsidies are largest among owners of more valuable homes, while baseline wildfire risk does not predict responsiveness. On-the-ground and remotely-sensed measures of vegetation provide noisy estimates of treatment effects on endline vegetation. Finally, we consider the extent to which the estimated behavioral elasticities from these experiments might shed light on potential homeowner responses to pricing of wildfire risk reductions in home insurance premiums, a practice that is becoming more common due to technological and regulatory changes.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>The Distribution and Consequences of Natural Disasters: Evidence from U.S. Wildfire Victims</strong> <span class="meta">with Judson Boomhower, Jonathan M. Colmer, and John L. Voorheis</span> <a href="https://www.nber.org/papers/w35675">NBER Working Paper (August 2026)</a> · <a href="https://www.nber.org/digest/202612/income-loss-following-destructive-us-wildfires">NBER Digest</a> · <a href="https://today.ucsd.edu/story/wildfire-losses-have-lasting-economic-consequences-for-homeowners">UCSD Today</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>The economic burden of natural disasters is shaped by who is exposed, who experiences losses, how those losses alter individual economic trajectories, and how affected communities evolve in the aftermath. We link property-level damage data from over 100 U.S. wildfires to administrative tax and Census data to understand individual-level relationships between disaster damage and economic outcomes. Residents of burned areas are wealthier than the U.S. population on average, but within these wildfire perimeters the likelihood that a home burns is negatively correlated with pre-fire income. Home destruction imposes costs beyond rebuilding the property: occupants of destroyed homes experience lower income for three years post-fire, producing cumulative income losses equal to 26 percent of pre-fire annual income. We do not detect income or employment effects for residents without direct property damage. Community recovery is slow and accompanied by changes in composition. Four years after a fire, half of destroyed addresses remain unoccupied and reoccupied addresses house residents with substantially higher incomes than before.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Heat Adaptation in Distance Running</strong> <a href="./pdf/running-hot.pdf">Working Paper (Dec 2026)</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6906780">SSRN Working Paper (Dec 2026)</a> · <a href="https://open.spotify.com/episode/03z15CEvIHJUSfTx85xdIg">SWAP podcast (25 min mark)</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Does recent exposure to hot temperatures blunt the effects of future shocks? I examine whether runners adapt to heat stress using 1.1 million distance running race performances. This unique setting allows me to distinguish the impact of recent weather from cross-sectional differences in resilience. The race-day heat penalty is smallest among runners who experienced more hot days during the six weeks before their race, and faster runners absorb the effects of training heat more effectively. About half of the hot race performance gap between runners from hotter versus cooler areas can be explained by differences in recent heat.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Does Time Shift Behavior? The Clock- vs.&nbsp;Solar-time Tradeoff</strong> <span class="meta">with Severin Borenstein and Ed Rubin, under revision at the <em>Journal of Economic Behavior &amp; Organization</em></span> <a href="./pdf/time-behavior.pdf">Working Paper</a> · <a href="https://www.nber.org/papers/w30999">NBER Working Paper (March 2023)</a> · <a href="https://energyathaas.wordpress.com/2023/03/06/does-anybody-really-care-what-time-it-is/">Blog post</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Standardized clock time is perhaps the most ubiquitous behavioral nudge on the planet. It helps schedule and coordinate economic behavior, but also creates tension when it shifts activities away from their locally optimal solar time. Debates about daylight saving time and areas switching time zones center on this tension. We directly measure the clock- vs.&nbsp;solar-time tradeoff using geolocated data on online behavior (Twitter), commute times (Census), and foot traffic (SafeGraph). A one-hour change in the wedge between solar time and clock time shifts behavior 10–32 minutes, with larger effects in northern latitudes and for activities occurring closer to sunrise.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Is the Demand for Clean Air Too Low? Experimental Evidence from Delhi</strong> <span class="meta">with Michael Greenstone, Kenneth Lee, and Harshil Sahai</span> <a href="./pdf/masks.pdf">Working Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Do hazardous levels of air pollution in developing countries reflect low demand for air quality or imperfect information about its benefits? This paper implements an experiment to estimate the demand for clean air in a low-income country and tests for several possible market failures in information that may affect it. Combining randomized price variation for low-cost pollution masks with day-to-day variation in ambient air quality, we estimate an average marginal willingness-to-pay (MWTP) for an annual 10 unit reduction in PM2.5 of $1.14 (USD) among low-income residents of Delhi, India. This estimate is low in global terms, but increases more than five times for respondents who are treated with a description of the health effects of air pollution prior to demand elicitation. These findings suggest limited demand for clean air may partly reflect limited information about its benefits.</p>
+</details>
+</div>
 </section>
 <section id="publications" class="level2">
 <h2 class="anchored" data-anchor-id="publications">Publications</h2>
+<div class="paper">
+<p><strong>Analysis of health impacts associated with adopting permanent standard time or permanent daylight saving time to inform policy in Canada</strong> <span class="meta">with Raymond W. Lam, Ralph Mistlberger, and Alexandra Choi, <em>Canadian Medical Association Journal</em>, 2026</span> <a href="https://www.cmaj.ca/content/198/34/E1335">Analysis</a></p>
+<details class="abstract">
+<summary>
+Key points
+</summary>
 <ul>
-<li>Analysis of health impacts associated with adopting permanent standard time or permanent daylight saving time to inform policy in Canada (with Raymond W. Lm, Ralph Mistlberger, and Alexandra Choi, <em>Canadian Medical Association Journal</em>, 2026)
-<ul>
-<li><a href="https://www.cmaj.ca/content/198/34/E1335">Analysis</a></li>
-<li>Selected media: <a href="https://www.theglobeandmail.com/life/article-permanent-daylight-time-how-to-prepare-clocks-change-time-zone/?intcmp=gift_share">The Globe and Mail</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.usatoday.com/story/news/nation/2026/10/10/daylight-saving-time-health-study/92116651007/">USA Today</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.cbc.ca/listen/live-radio/1-91-the-early-edition/clip/16241508-new-study-says-pacific-standard-time-better-body">CBC Early Edition</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.cbc.ca/news/canada/montreal/should-quebec-abolish-daylight-time-9.7380545">CBC Montreal</a> <span class="math inline">\(\cdot\)</span> <a href="https://globalnews.ca/news/12087724/daylight-saving-analysis-manitoba-bc/">Global News</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.cbc.ca/player/play/video/9.7404554">CBC Toronto</a></li>
-</ul></li>
-<li>Climate and Migration in the United States (with Prashant Bharadwaj, Jamie Mullins, and Nick Obradovich, <em>Journal of Public Economics</em> (short paper), 2025)
-<ul>
-<li><a href="./pdf/climate-migration.pdf">Pre-print</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.openicpsr.org/openicpsr/project/232122/version/V1/view">Replication package</a></li>
-</ul></li>
-<li>Barriers to Civic Action on Clean Air (with Shweta Bhogale and Teevrat Garg, conditionally accepted based on pre-results review at the <em>Journal of Development Economics</em>, 2025)
-<ul>
-<li><a href="https://afosterri.org/jdepreresults/wp-content/uploads/2025/03/bhogale-baylis-garg-civic-action-air-pollution-DEVEC-D-24-01866_-c1896270df03812cb069982b21db90d1.pdf">Registered Report Stage 1</a></li>
-</ul></li>
-<li>Mandated vs.&nbsp;Voluntary Adaptation to Natural Disasters: The Case of U.S. Wildfires (with Judson Boomhower, accepted at the <em>Journal of Political Economy</em>, 2024)
-<ul>
-<li><a href="https://www.journals.uchicago.edu/doi/abs/10.1086/739331">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="./pdf/buildingcodes-preprint.pdf">Pre-print</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nber.org/papers/w29621">NBER Working Paper (December 2021)</a></li>
-<li>Selected media: <a href="https://headwaterseconomics.org/natural-hazards/wildfire-suppression-costs-rising/">Headwaters Economics Blog Post</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nytimes.com/2022/01/26/us/wildfire-development-california-legal.html">New York Times</a> <span class="math inline">\(\cdot\)</span> <a href="https://open.spotify.com/episode/69CT2YZ4JE0cOCuBJS0slX?si=25f2a86cf5594870">Marketplace</a> <span class="math inline">\(\cdot\)</span><a href="https://megaphone.link/VMP8825632497">The Weeds</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.marketwatch.com/story/enforcing-building-codes-in-california-helped-reduce-the-risk-of-structural-loss-in-a-wildfire-by-40-11641316060">Marketwatch</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.latimes.com/california/story/2022-01-28/california-wildfire-retrofits-rural-san-diego">LA Times</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.washingtonpost.com/climate-environment/interactive/2025/la-fires-altadena-destruction-homes-weather/">Washington Post (2025 LA fires)</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.newyorker.com/magazine/2025/02/03/inside-the-fight-against-a-los-angeles-inferno">The New Yorker (2025 LA fires)</a></li>
-</ul></li>
-<li>How to Spend One Trillion Dollars: The US Decarbonization Conundrum (with Peter Christensen, Teevrat Garg, Shanjun Li, Gordon C. McCord, Erich Muehlegger, Erica Myers, Emma Noble Smith, and David S. Rapson, comment in <em>Nature</em>, 2024)
-<ul>
-<li><a href="https://www.nature.com/articles/d41586-024-03474-3">Comment</a></li>
-</ul></li>
-<li>Book Review: The Carbon Tax Question: Clarifying Canada’s Most Consequential Policy Debate (by Thomas F. Pedersen). <em>BC Studies</em>, 2024.
-<ul>
-<li><a href="https://bcstudies.com/book_film_review/the-carbon-tax-question-clarifying-canadas-most-consequential-policy-debate/">Review</a></li>
-</ul></li>
-<li>Quantifying Fire-Specific Smoke Severity (with Jeff Wen, Marshall Burke, and Judson Boomhower, <em>Proceedings of the National Academy of Sciences</em>, 2023)
-<ul>
-<li><a href="https://www.pnas.org/doi/10.1073/pnas.2309325120">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://eartharxiv.org/repository/view/5060/">Pre-print</a></li>
-<li>Selected media: <a href="https://www.nytimes.com/2023/05/17/opinion/wildfires-smoke-pollution-distance.html">New York Times 1</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nytimes.com/2023/06/28/climate/tracing-wildfire-smoke-health.html">New York Times 2</a></li>
-</ul></li>
-<li>The Economic Incidence of Wildfire Suppression in the United States (with Judson Boomhower, previously titled “Moral Hazard, Wildfires, and the Economic Incidence of Natural Disasters,” <em>AEJ: Applied Economics</em>, 2023)
-<ul>
-<li><a href="https://www.aeaweb.org/articles?id=10.1257/app.20200662">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nber.org/papers/w26550.pdf">NBER Working Paper</a></li>
-</ul></li>
-<li>Exposures and Behavioral Responses to Wildfire Smoke (with Marshall Burke, Sam Heft-Neal, Jessica Li, Anne Driscoll, Matthieu Stigler, Joakim Weill, Jennifer Burney, Jeff Wen, Marissa Childs, and Carlos Gould, <em>Nature: Human Behavior</em>, 2022)
-<ul>
-<li><a href="https://www.nature.com/articles/s41562-022-01396-6">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nber.org/papers/w29380">NBER Working Paper</a></li>
-</ul></li>
-<li>Default Effects, Follow-on Behavior and Welfare in Residential Electricity Pricing Program (with Meredith Fowlie, Catherine Wolfram, C. Anna Spurlock, Annika Todd, and Peter Cappers, <em>The Review of Economic Studies</em>, 2021)
-<ul>
-<li><a href="https://academic.oup.com/restud/article-abstract/88/6/2886/6222168">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="http://www.patrickbaylis.com/pdf/DefaultBias-NBER.pdf">NBER Working Paper</a></li>
-</ul></li>
-<li>The Distribution of COVID-19 Related Risks (with Pierre-Loup Beauregard, Marie Connolly, Nicole Fortin, David A. Green, Pablo Gutierrez Cubillos, Samuel S. Gyetvay, Catherine Haeck, Timea Laura Molnar, Gaëlle Simard-Duplain, Henry E. Siu, Maria teNyenhuis, and Casey Warman, <em>Canadian Journal of Economics</em>, 2021)
-<ul>
-<li><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/caje.12540">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nber.org/papers/w27881.pdf">NBER Working Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://ideas.repec.org/p/cir/cirwor/2020s-50.html">CIRANO Working Paper</a></li>
-<li><a href="https://baylislab.shinyapps.io/vse-risk-tool/">VSE COVID Risk/Reward Assessment Tool</a> <span class="math inline">\(\cdot\)</span> <a href="https://github.com/pbaylis/vse-risk-tool">Repo</a></li>
-</ul></li>
-<li>Job Loss and Behavioral Change: The Unprecedented Effects of the India Lockdown in Delhi (with Kenneth Lee, Harshil Sahai, and Michael Greenstone, <em>COVID Economics</em>, 2021)
-<ul>
-<li><a href="https://cepr.org/system/files/publication-files/101403-covid_economics_issue_51.pdf#page=139">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3601979">SSRN Working Paper</a></li>
-</ul></li>
-<li>Temperature and Temperament: Evidence from Twitter (<em>Journal of Public Economics</em>, 2020)
-<ul>
-<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0047272720300256">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="./pdf/Baylis_TT_Paper_and_Appendix_20191223.pdf">Pre-print</a></li>
-<li>Selected media: <a href="https://www.popsci.com/science-confirms-obvious-we-hate-being-hot">Popular Science</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.washingtonpost.com/news/wonk/wp/2016/01/07/clear-evidence-that-cold-days-are-better-than-hot-ones/?noredirect=on&amp;utm_term=.1338bbea7602">Washington Post</a> <span class="math inline">\(\cdot\)</span> <a href="http://time.com/4172187/temperature-weather-hot-cold-preferences/">Time</a> <span class="math inline">\(\cdot\)</span> <a href="https://weather.com/health/news/weather-makes-us-more-miserable">Weather Channel</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.universityofcalifornia.edu/news/what-billion-tweets-tell-us-about-climate-change">UC Newsroom</a> <span class="math inline">\(\cdot\)</span> <a href="https://energyathaas.wordpress.com/2015/12/07/heat-and-happiness/">Energy Institute</a> <span class="math inline">\(\cdot\)</span> <a href="http://www.g-feed.com/2015/12/warming-makes-people-unhappy-evidence.html">G-FEED</a> <span class="math inline">\(\cdot\)</span> <a href="https://marginalrevolution.com/marginalrevolution/2016/01/do-you-get-grumpy-over-seventy-degrees-fahrenheit.html">Marginal Revolution</a></li>
-</ul></li>
-<li>Rapidly Declining Remarkability of Temperature Anomalies May Obscure Public Perception of Climate Change (with Frances C. Moore, Nick Obradovich, and Flavio Lehner, <em>Proceedings of the National Academy of Sciences</em>, 2019)
-<ul>
-<li><a href="https://www.pnas.org/content/early/2019/02/15/1816541116">Paper</a></li>
-<li>Selected media: <a href="https://www.nytimes.com/2019/02/26/climate/what-is-extreme-weather.html">New York Times</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.washingtonpost.com/weather/2019/02/25/data-are-frogs-dont-boil-we-might/">Washington Post (op-ed by Moore and Obradovich)</a></li>
-</ul></li>
-<li>Higher Temperatures Increase Suicide Rates in the United States and Mexico (with Marshall Burke, Felipe González, Sam Heft-Neal, Ceren Baysan, Sanjay Basu, and Solomon Hsiang, <em>Nature Climate Change</em>, 2018)
-<ul>
-<li><a href="http://em.rdcu.be/wf/click?upn=lMZy1lernSJ7apc5DgYM8fLeFU9SBVNVGySwNPJsu0A-3D_VU3-2B-2F8HBchm5dOaNevIAhP-2FsrdBAPzAm0rA-2B8dYvjp91uIGUxuZMmROi-2F6Eqk2dEeDOjay71-2FPLqxjXPntLgbnr7aL7PFwk89m5mkkKJA85bJ0q-2FF-2BV3rt1updqnxYlychJR-2BrxZPi0U9wjHq9p4AH3ys-2BYDzrFjajNsbSahaZFujVMoZaQz7eJu4lg-2FHO2m2SU87s2p5kcq4CTTitYYn3fyVEp8qKuhd5rvXuClipbHR5sl7hN-2FbCZbMdzmhS2OxAkqe4SuxwbogpRkFmJGaw-3D-3D">Paper</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nature.com/articles/s41558-020-0791-3">Comment</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.nature.com/articles/s41558-020-0792-2.epdf?sharing_token=0jD1JVoPl_7PZVgyUP74aNRgN0jAjWel9jnR3ZoTv0NEKVNoLOaLnn7fOjqRFq6Ji_BTSafl_-HrlVWUiE75uV0Ff9kc-ZK36llJ35pH6NM7OdBr3Ufc8aDRTgsD5CxJwZP5g19DfXFIRAgyfv2G712uxwREei87BGfGcUNLSFg%3D">Response</a></li>
-<li>Selected media: <a href="https://www.theatlantic.com/science/archive/2018/07/high-temperatures-cause-suicide-rates-to-increase/565826/">The Atlantic</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.theguardian.com/environment/2018/jul/23/rising-temperatures-linked-to-increased-suicide-rates">The Guardian</a> <span class="math inline">\(\cdot\)</span> <a href="https://www.reuters.com/article/us-usa-climatechange-suicide/rising-heat-linked-to-suicide-spikes-in-us-and-mexico-idUSKBN1KD1WR">Reuters</a></li>
-</ul></li>
-<li>Weather Impacts Expressed Sentiment (with Nick Obradovich, Yury Kryvasheyeu, Haohui Chen, Lorenzo Coviello, Esteban Moro, Manuel Cebrian, and James H. Fowler, <em>PLOS ONE</em>, 2018)
-<ul>
-<li><a href="http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0195750">Paper</a></li>
-<li>Selected media: <a href="https://www.technologyreview.com/s/608961/billion-tweet-study-proves-we-write-happier-messages-when-the-weather-is-good/">MIT Technology Review</a></li>
-</ul></li>
-<li>Climate Change is Projected to Have Severe Impacts on the Frequency and Intensity of Peak Electricity Demand Across the United States (with Max Auffhammer and Catherine H. Hausman, <em>Proceedings of the National Academy of Sciences</em>, 2017)
-<ul>
-<li><a href="http://www.pnas.org/content/114/8/1886.full">Paper</a></li>
-<li>Selected media: <a href="https://www.nytimes.com/interactive/2017/06/22/climate/95-degree-day-maps.html">New York Times</a> <span class="math inline">\(\cdot\)</span> <a href="https://arstechnica.com/science/2017/02/us-electric-grid-isnt-ready-to-handle-our-future-climate/">ARS Technica</a></li>
-</ul></li>
+<li>Several regions in Canada have been evaluating whether to implement either permanent standard time (pST) or permanent daylight saving time (pDST) after eliminating biannual clock adjustments.</li>
+<li>Eliminating adjustments would avoid related harms experienced twice a year, but Canadian jurisdictions must still choose between pST and pDST, which have different seasonal and geographic effects on light exposure and health.</li>
+<li>Permanent DST preserves later evening light that may facilitate commuting, recreation, social participation, and some economic activity, but it also prolongs darkness on winter mornings, with potential adverse effects on circadian alignment, sleep, mood, education, and productivity.</li>
+<li>Permanent ST is more closely aligned with circadian biology, although earlier dusk may limit some evening activities.</li>
+<li>Choosing pST is supported by accumulated evidence related to health and the recommendations of major sleep and chronobiology societies; if Canadian jurisdictions choose to adopt pDST, implementation should include anticipatory mitigation, protection for disproportionately affected groups, and transparent surveillance of population health impacts.</li>
 </ul>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://www.theglobeandmail.com/life/article-permanent-daylight-time-how-to-prepare-clocks-change-time-zone/?intcmp=gift_share">The Globe and Mail</a> · <a href="https://www.usatoday.com/story/news/nation/2026/10/10/daylight-saving-time-health-study/92116651007/">USA Today</a> · <a href="https://www.cbc.ca/listen/live-radio/1-91-the-early-edition/clip/16241508-new-study-says-pacific-standard-time-better-body">CBC Early Edition</a> · <a href="https://www.cbc.ca/news/canada/montreal/should-quebec-abolish-daylight-time-9.7380545">CBC Montreal</a> · <a href="https://globalnews.ca/news/12087724/daylight-saving-analysis-manitoba-bc/">Global News</a> · <a href="https://www.cbc.ca/player/play/video/9.7404554">CBC Toronto</a></p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Climate and Migration in the United States</strong> <span class="meta">with Prashant Bharadwaj, Jamie Mullins, and Nick Obradovich, <em>Journal of Public Economics</em> (short paper), 2025</span> <a href="./pdf/climate-migration.pdf">Pre-print</a> · <a href="https://www.openicpsr.org/openicpsr/project/232122/version/V1/view">Replication package</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>We study whether households engage in climate-related migration in the United States, a country where most of the population does not regularly experience natural disasters or work in climate-exposed industries. With comprehensive, long-run data from both the Census and from tax filings, we document that warm temperatures induce net out-migration, while cooler temperatures do not. By comparing estimates from models using different lengths of temporal variation, we further show that migration is a medium-run response to high temperatures: decadal and longer shifts in weather have larger annualized impacts than year-over-year changes. Finally, comparisons across county types suggest amenity value is an important mechanism behind climate-related migration in the United States.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Barriers to Civic Action on Clean Air</strong> <span class="meta">with Shweta Bhogale and Teevrat Garg, conditionally accepted based on pre-results review at the <em>Journal of Development Economics</em>, 2025</span> <a href="https://afosterri.org/jdepreresults/wp-content/uploads/2025/03/bhogale-baylis-garg-civic-action-air-pollution-DEVEC-D-24-01866_-c1896270df03812cb069982b21db90d1.pdf">Registered Report Stage 1</a></p>
+</div>
+<div class="paper">
+<p><strong>Mandated vs.&nbsp;Voluntary Adaptation to Natural Disasters: The Case of U.S. Wildfires</strong> <span class="meta">with Judson Boomhower, accepted at the <em>Journal of Political Economy</em>, 2024</span> <a href="https://www.journals.uchicago.edu/doi/abs/10.1086/739331">Paper</a> · <a href="./pdf/buildingcodes-preprint.pdf">Pre-print</a> · <a href="https://www.nber.org/papers/w29621">NBER Working Paper (December 2021)</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Despite escalating losses in climate-related disasters, adoption of protective technologies and behaviors is limited by risk misperception, externalities, and insurance market frictions. One response to these market failures is to mandate these investments. We measure the effect of California’s wildfire building codes on own and neighboring structure survival using comprehensive data on US homes exposed to wildfires since 2000. Differences across jurisdictions and vintages reveal remarkable resilience effects of building codes. Codes also increase survival of neighboring homes by reducing structure-to-structure spread. We then develop and estimate a model of social benefits of mandatory building standards vs.&nbsp;other adaptation policies.</p>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://headwaterseconomics.org/natural-hazards/wildfire-suppression-costs-rising/">Headwaters Economics Blog Post</a> · <a href="https://www.nytimes.com/2022/01/26/us/wildfire-development-california-legal.html">New York Times</a> · <a href="https://open.spotify.com/episode/69CT2YZ4JE0cOCuBJS0slX?si=25f2a86cf5594870">Marketplace</a> · <a href="https://megaphone.link/VMP8825632497">The Weeds</a> · <a href="https://www.marketwatch.com/story/enforcing-building-codes-in-california-helped-reduce-the-risk-of-structural-loss-in-a-wildfire-by-40-11641316060">Marketwatch</a> · <a href="https://www.latimes.com/california/story/2022-01-28/california-wildfire-retrofits-rural-san-diego">LA Times</a> · <a href="https://www.washingtonpost.com/climate-environment/interactive/2025/la-fires-altadena-destruction-homes-weather/">Washington Post (2025 LA fires)</a> · <a href="https://www.newyorker.com/magazine/2025/02/03/inside-the-fight-against-a-los-angeles-inferno">The New Yorker (2025 LA fires)</a></p>
+</details>
+</div>
+<div class="paper">
+<p><strong>How to Spend One Trillion Dollars: The US Decarbonization Conundrum</strong> <span class="meta">with Peter Christensen, Teevrat Garg, Shanjun Li, Gordon C. McCord, Erich Muehlegger, Erica Myers, Emma Noble Smith, and David S. Rapson, comment in <em>Nature</em>, 2024</span> <a href="https://www.nature.com/articles/d41586-024-03474-3">Comment</a></p>
+</div>
+<div class="paper">
+<p><strong>Book Review: The Carbon Tax Question: Clarifying Canada’s Most Consequential Policy Debate</strong> <span class="meta">by Thomas F. Pedersen · <em>BC Studies</em>, 2024</span> <a href="https://bcstudies.com/book_film_review/the-carbon-tax-question-clarifying-canadas-most-consequential-policy-debate/">Review</a></p>
+</div>
+<div class="paper">
+<p><strong>Quantifying Fire-Specific Smoke Exposure and Health Impacts</strong> <span class="meta">with Jeff Wen, Marshall Burke, and Judson Boomhower, <em>Proceedings of the National Academy of Sciences</em>, 2023</span> <a href="https://www.pnas.org/doi/10.1073/pnas.2309325120">Paper</a> · <a href="https://eartharxiv.org/repository/view/5060/">Pre-print</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Rapidly changing wildfire regimes across the Western United States have driven more frequent and severe wildfires, resulting in wide-ranging societal threats from wildfires and wildfire-generated smoke. However, common measures of fire severity focus on what is burned, disregarding the societal impacts of smoke generated from each fire. We combine satellite-derived fire scars, air parcel trajectories from individual fires, and predicted smoke PM2.5 to link source fires to resulting smoke PM2.5 and health impacts experienced by populations in the contiguous United States from April 2006 to 2020. We quantify fire-specific accumulated smoke exposure based on the cumulative population exposed to smoke PM2.5 over the duration of a fire and estimate excess asthma-related emergency department (ED) visits as a result of this exposure. We find that excess asthma visits attributable to each fire are only moderately correlated with common measures of wildfire severity, including burned area, structures destroyed, and suppression cost. Additionally, while recent California fires contributed nearly half of the country’s smoke-related excess asthma ED visits during our study period, the most severe individual fire was the 2007 Bugaboo fire in the Southeast. We estimate that a majority of smoke PM2.5 comes from sources outside the local jurisdictions where the smoke is experienced, with 87% coming from fires in other counties and 60% from fires in other states. Our approach could enable broad-scale assessment of whether specific fire characteristics affect smoke toxicity or impact, inform cost-effectiveness assessments for allocation of suppression resources, and help clarify the growing transboundary nature of local air quality.</p>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://www.nytimes.com/2023/05/17/opinion/wildfires-smoke-pollution-distance.html">New York Times 1</a> · <a href="https://www.nytimes.com/2023/06/28/climate/tracing-wildfire-smoke-health.html">New York Times 2</a></p>
+</details>
+</div>
+<div class="paper">
+<p><strong>The Economic Incidence of Wildfire Suppression in the United States</strong> <span class="meta">with Judson Boomhower, previously titled “Moral Hazard, Wildfires, and the Economic Incidence of Natural Disasters,” <em>AEJ: Applied Economics</em>, 2023</span> <a href="https://www.aeaweb.org/articles?id=10.1257/app.20200662">Paper</a> · <a href="https://www.nber.org/papers/w26550.pdf">NBER Working Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>This study measures the degree to which public expenditures on wildfire protection subsidize development in harm’s way. We use administrative data on firefighting expenditures to measure the causal effect of nearby homes on the amount spent to extinguish wildfires. We use these estimates in an actuarial calculation yielding geographically differentiated expected implicit subsidies for homes across the western United States. The expected net present value of this subsidy can exceed 20 percent of home value, increases with fire hazard, and decreases surprisingly steeply with development density. We discuss potential behavioral responses by individuals and local governments using a simple economic model.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Exposures and Behavioral Responses to Wildfire Smoke</strong> <span class="meta">with Marshall Burke, Sam Heft-Neal, Jessica Li, Anne Driscoll, Matthieu Stigler, Joakim Weill, Jennifer Burney, Jeff Wen, Marissa Childs, and Carlos Gould, <em>Nature: Human Behavior</em>, 2022</span> <a href="https://www.nature.com/articles/s41562-022-01396-6">Paper</a> · <a href="https://www.nber.org/papers/w29380">NBER Working Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Pollution from wildfires constitutes a growing source of poor air quality globally. To protect health, governments largely rely on citizens to limit their own wildfire smoke exposures, but the effectiveness of this strategy is hard to observe. Using data from private pollution sensors, cell phones, social media posts and internet search activity, we find that during large wildfire smoke events, individuals in wealthy locations increasingly search for information about air quality and health protection, stay at home more and are unhappier. Residents of lower-income neighbourhoods exhibit similar patterns in searches for air quality information but not for health protection, spend less time at home and have more muted sentiment responses. During smoke events, indoor particulate matter (PM2.5) concentrations often remain 3–4× above health-based guidelines and vary by 20× between neighbouring households. Our results suggest that policy reliance on self-protection to mitigate smoke health risks will have modest and unequal benefits.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Default Effects and Follow-On Behaviour: Evidence from an Electricity Pricing Program</strong> <span class="meta">with Meredith Fowlie, Catherine Wolfram, C. Anna Spurlock, Annika Todd, and Peter Cappers, <em>The Review of Economic Studies</em>, 2021</span> <a href="https://academic.oup.com/restud/article-abstract/88/6/2886/6222168">Paper</a> · <a href="https://www.nber.org/papers/w23553">NBER Working Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>We study default effects in the context of a residential electricity-pricing program. In the large-scale randomized controlled trial we analyse, one treatment group was given the option to opt-in to time-varying pricing while another was defaulted into the program but allowed to opt-out. We provide dramatic evidence of a default effect on program participation, consistent with previous research. A novel feature of our study is that we also observe how the default manipulation impacts customers’ subsequent electricity consumption. Passive consumers who did not opt-out but would not have opted in—comprising more than 70% of the sample—nonetheless reduce consumption in response to higher prices. Observing of this follow-on behaviour enables us to assess competing explanations for the default effect. We draw conclusions about the likely welfare effects of defaulting customers onto time-varying pricing.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>The Distribution of COVID-19 Related Risks</strong> <span class="meta">with Pierre-Loup Beauregard, Marie Connolly, Nicole Fortin, David A. Green, Pablo Gutierrez Cubillos, Samuel S. Gyetvay, Catherine Haeck, Timea Laura Molnar, Gaëlle Simard-Duplain, Henry E. Siu, Maria teNyenhuis, and Casey Warman, <em>Canadian Journal of Economics</em>, 2021</span> <a href="https://onlinelibrary.wiley.com/doi/full/10.1111/caje.12540">Paper</a> · <a href="https://www.nber.org/papers/w27881.pdf">NBER Working Paper</a> · <a href="https://ideas.repec.org/p/cir/cirwor/2020s-50.html">CIRANO Working Paper</a> · <a href="https://baylislab.shinyapps.io/vse-risk-tool/">VSE COVID Risk/Reward Assessment Tool</a> · <a href="https://github.com/pbaylis/vse-risk-tool">Repo</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>We document two COVID-19-related risks, viral risk and employment risk, and their distributions across the Canadian population. The measurement of viral risk is based on the VSE COVID-19 Risk/Reward Assessment Tool, created to assist policy-makers in determining the impacts of pandemic-related economic shutdowns and re-openings. Women are more concentrated in high-viral-transmission-risk occupations, which is the source of their greater employment loss over the first part of the pandemic. They were also less likely to maintain contact with their former employers, reducing employment recovery rates. Low-educated workers face the same viral risk rates as high-educated workers but much higher employment losses. This is largely due to their lower likelihood of switching to working from home. For both women and the low-educated, existing inequities in their occupational distributions and living situations have resulted in them bearing a disproportionate amount of the risk emerging from the pandemic. Assortative matching in couples has tended to exacerbate risk inequities.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Job Loss and Behavioral Change: The Unprecedented Effects of the India Lockdown in Delhi</strong> <span class="meta">with Kenneth Lee, Harshil Sahai, and Michael Greenstone, <em>COVID Economics</em>, 2021</span> <a href="https://cepr.org/system/files/publication-files/101403-covid_economics_issue_51.pdf#page=139">Paper</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3601979">SSRN Working Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>On March 24, 2020, the Prime Minister of India announced the world’s largest COVID-19 lockdown. We summarize the initial impacts of the lockdown for a representative sample of mostly poor and non-migrant workers in Delhi. Using Facebook mobility data, we show that intra-city movement dropped 80 percent following the announcement. Using microeconomic survey data, collected before and during the crisis, we highlight three patterns. First, the lockdown resulted in significant economic costs, with income and days worked falling by 57 and 73 percent, respectively. Second, the lockdown resulted in widespread compliance with public health directives: mask usage rose by 73 percentage points (pp); time spent indoors increased by 51 pp; smoking decreased by 13 pp; and handwashing rose by 10 pp.&nbsp;Third, the economic impacts of the lockdown were somewhat mitigated by government food assistance, which 36 percent of our sample accessed. Over the first seven weeks of the lockdown, we do not observe alarming levels of hunger, scarcity, access to medical care, or security. Yet in our data, concerns remain about mental health, supply chains, and personal savings, against the backdrop of a rising infection rate. Moreover, it remains to be seen whether public health compliance will persist, as the novelty, fear, and media coverage of COVID-19 subside.</p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Temperature and Temperament: Evidence from Twitter</strong> <span class="meta"><em>Journal of Public Economics</em>, 2020</span> <a href="https://www.sciencedirect.com/science/article/abs/pii/S0047272720300256">Paper</a> · <a href="./pdf/Baylis_TT_Paper_and_Appendix_20191223.pdf">Pre-print</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>How do people value their climate? This paper demonstrates a new approach to estimating preferences for nonmarket goods using social media data. I combine more than a billion Twitter updates with natural language processing algorithms to construct a rich panel dataset of expressed sentiment for the United States and six other English-speaking countries around the world. In the U.S., I find consistent and statistically significant declines in expressed sentiment from both hot and cold temperatures. To better understand how preferences may adapt, I document heterogeneity in both regional and seasonal responses. I complete the U.S. analysis with a suite of validation exercises to understand the magnitude of these effects and two methods to estimate willingness-to-pay for climate amenities. Finally, I document similar relationships between temperature and expressed sentiment for four out of the six non-U.S. countries I examine.</p>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://www.popsci.com/science-confirms-obvious-we-hate-being-hot">Popular Science</a> · <a href="https://www.washingtonpost.com/news/wonk/wp/2016/01/07/clear-evidence-that-cold-days-are-better-than-hot-ones/?noredirect=on&amp;utm_term=.1338bbea7602">Washington Post</a> · <a href="http://time.com/4172187/temperature-weather-hot-cold-preferences/">Time</a> · <a href="https://weather.com/health/news/weather-makes-us-more-miserable">Weather Channel</a> · <a href="https://www.universityofcalifornia.edu/news/what-billion-tweets-tell-us-about-climate-change">UC Newsroom</a> · <a href="https://energyathaas.wordpress.com/2015/12/07/heat-and-happiness/">Energy Institute</a> · <a href="http://www.g-feed.com/2015/12/warming-makes-people-unhappy-evidence.html">G-FEED</a> · <a href="https://marginalrevolution.com/marginalrevolution/2016/01/do-you-get-grumpy-over-seventy-degrees-fahrenheit.html">Marginal Revolution</a></p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Rapidly Declining Remarkability of Temperature Anomalies May Obscure Public Perception of Climate Change</strong> <span class="meta">with Frances C. Moore, Nick Obradovich, and Flavio Lehner, <em>Proceedings of the National Academy of Sciences</em>, 2019</span> <a href="https://www.pnas.org/content/early/2019/02/15/1816541116">Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>The changing global climate is producing increasingly unusual weather relative to preindustrial conditions. In an absolute sense, these changing conditions constitute direct evidence of anthropogenic climate change. However, human evaluation of weather as either normal or abnormal will also be influenced by a range of factors including expectations, memory limitations, and cognitive biases. Here we show that experience of weather in recent years—rather than longer historical periods—determines the climatic baseline against which current weather is evaluated, potentially obscuring public recognition of anthropogenic climate change. We employ variation in decadal trends in temperature at weekly and county resolution over the continental United States, combined with discussion of the weather drawn from over 2 billion social media posts. These data indicate that the remarkability of particular temperatures changes rapidly with repeated exposure. Using sentiment analysis tools, we provide evidence for a “boiling frog” effect: The declining noteworthiness of historically extreme temperatures is not accompanied by a decline in the negative sentiment that they induce, indicating that social normalization of extreme conditions rather than adaptation is driving these results. Using climate model projections we show that, despite large increases in absolute temperature, anomalies relative to our empirically estimated shifting baseline are small and not clearly distinguishable from zero throughout the 21st century.</p>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://www.nytimes.com/2019/02/26/climate/what-is-extreme-weather.html">New York Times</a> · <a href="https://www.washingtonpost.com/weather/2019/02/25/data-are-frogs-dont-boil-we-might/">Washington Post (op-ed by Moore and Obradovich)</a></p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Higher Temperatures Increase Suicide Rates in the United States and Mexico</strong> <span class="meta">with Marshall Burke, Felipe González, Sam Heft-Neal, Ceren Baysan, Sanjay Basu, and Solomon Hsiang, <em>Nature Climate Change</em>, 2018</span> <a href="https://www.nature.com/articles/s41558-018-0222-x">Paper</a> · <a href="https://www.nature.com/articles/s41558-020-0791-3">Comment</a> · <a href="https://www.nature.com/articles/s41558-020-0792-2.epdf?sharing_token=0jD1JVoPl_7PZVgyUP74aNRgN0jAjWel9jnR3ZoTv0NEKVNoLOaLnn7fOjqRFq6Ji_BTSafl_-HrlVWUiE75uV0Ff9kc-ZK36llJ35pH6NM7OdBr3Ufc8aDRTgsD5CxJwZP5g19DfXFIRAgyfv2G712uxwREei87BGfGcUNLSFg%3D">Response</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>Linkages between climate and mental health are often theorized but remain poorly quantified. In particular, it is unknown whether the rate of suicide, a leading cause of death globally, is systematically affected by climatic conditions. Using comprehensive data from multiple decades for both the United States and Mexico, we find that suicide rates rise 0.7% in US counties and 2.1% in Mexican municipalities for a 1 °C increase in monthly average temperature. This effect is similar in hotter versus cooler regions and has not diminished over time, indicating limited historical adaptation. Analysis of depressive language in &gt;600 million social media updates further suggests that mental well-being deteriorates during warmer periods. We project that unmitigated climate change (RCP8.5) could result in a combined 9–40 thousand additional suicides (95% confidence interval) across the United States and Mexico by 2050, representing a change in suicide rates comparable to the estimated impact of economic recessions, suicide prevention programmes or gun restriction laws.</p>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://www.theatlantic.com/science/archive/2018/07/high-temperatures-cause-suicide-rates-to-increase/565826/">The Atlantic</a> · <a href="https://www.theguardian.com/environment/2018/jul/23/rising-temperatures-linked-to-increased-suicide-rates">The Guardian</a> · <a href="https://www.reuters.com/article/us-usa-climatechange-suicide/rising-heat-linked-to-suicide-spikes-in-us-and-mexico-idUSKBN1KD1WR">Reuters</a></p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Weather Impacts Expressed Sentiment</strong> <span class="meta">with Nick Obradovich, Yury Kryvasheyeu, Haohui Chen, Lorenzo Coviello, Esteban Moro, Manuel Cebrian, and James H. Fowler, <em>PLOS ONE</em>, 2018</span> <a href="http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0195750">Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>We conduct the largest ever investigation into the relationship between meteorological conditions and the sentiment of human expressions. To do this, we employ over three and a half billion social media posts from tens of millions of individuals from both Facebook and Twitter between 2009 and 2016. We find that cold temperatures, hot temperatures, precipitation, narrower daily temperature ranges, humidity, and cloud cover are all associated with worsened expressions of sentiment, even when excluding weather-related posts. We compare the magnitude of our estimates with the effect sizes associated with notable historical events occurring within our data.</p>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://www.technologyreview.com/s/608961/billion-tweet-study-proves-we-write-happier-messages-when-the-weather-is-good/">MIT Technology Review</a></p>
+</details>
+</div>
+<div class="paper">
+<p><strong>Climate Change is Projected to Have Severe Impacts on the Frequency and Intensity of Peak Electricity Demand Across the United States</strong> <span class="meta">with Max Auffhammer and Catherine H. Hausman, <em>Proceedings of the National Academy of Sciences</em>, 2017</span> <a href="http://www.pnas.org/content/114/8/1886.full">Paper</a></p>
+<details class="abstract">
+<summary>
+Abstract
+</summary>
+<p>It has been suggested that climate change impacts on the electric sector will account for the majority of global economic damages by the end of the current century and beyond. The empirical literature has shown significant increases in climate-driven impacts on overall consumption, yet has not focused on the cost implications of the increased intensity and frequency of extreme events driving peak demand, which is the highest load observed in a period. We use comprehensive, high-frequency data at the level of load balancing authorities to parameterize the relationship between average or peak electricity demand and temperature for a major economy. Using statistical models, we analyze multiyear data from 166 load balancing authorities in the United States. We couple the estimated temperature response functions for total daily consumption and daily peak load with 18 downscaled global climate models (GCMs) to simulate climate change-driven impacts on both outcomes. We show moderate and heterogeneous changes in consumption, with an average increase of 2.8% by end of century. The results of our peak load simulations, however, suggest significant increases in the intensity and frequency of peak events throughout the United States, assuming today’s technology and electricity market fundamentals. As the electricity grid is built to endure maximum load, our findings have significant implications for the construction of costly peak generating capacity, suggesting additional peak capacity costs of up to 180 billion dollars by the end of the century under business-as-usual.</p>
+</details>
+<details>
+<summary>
+Selected media
+</summary>
+<p><a href="https://www.nytimes.com/interactive/2017/06/22/climate/95-degree-day-maps.html">New York Times</a> · <a href="https://arstechnica.com/science/2017/02/us-electric-grid-isnt-ready-to-handle-our-future-climate/">ARS Technica</a></p>
+</details>
+</div>
 <!-- ## Selected work in progress -->
 <!-- - Labor Lock-in in the Fossil Fuel Industry (with Eva Lyubich and Katherine Wagner) -->
 <!-- - Adaptation and Insurance in the Agriculture Sector (with Talha Naeem and Guglielmo Zappala) -->
