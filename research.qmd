@@ -137,11 +137,11 @@ Despite escalating losses in climate-related disasters, adoption of protective t
 [Comment](https://www.nature.com/articles/d41586-024-03474-3)
 :::
 
-::: {.paper}
-**Book Review: The Carbon Tax Question: Clarifying Canada’s Most Consequential Policy Debate**
-[by Thomas F. Pedersen · *BC Studies*, 2024]{.meta}
-[Review](https://bcstudies.com/book_film_review/the-carbon-tax-question-clarifying-canadas-most-consequential-policy-debate/)
-:::
+<!-- ::: {.paper} -->
+<!-- **Book Review: The Carbon Tax Question: Clarifying Canada’s Most Consequential Policy Debate** -->
+<!-- [by Thomas F. Pedersen · *BC Studies*, 2024]{.meta} -->
+<!-- [Review](https://bcstudies.com/book_film_review/the-carbon-tax-question-clarifying-canadas-most-consequential-policy-debate/) -->
+<!-- ::: -->
 
 ::: {.paper}
 **Quantifying Fire-Specific Smoke Exposure and Health Impacts**
