@@ -3,6 +3,23 @@ title: "Research"
 image: pbaylis-avatar2021-small.png
 toc: true
 ---
+
+## Working papers
+
+- Incentivizing Self-Protection from Wildfires (with Judson Boomhower, Bob Horton, and Chris Mulverhill)
+  - [NBER Working Paper (September 2026)](https://www.nber.org/papers/w35764) $\cdot$ [J-PAL blog post](https://www.povertyactionlab.org/blog/5-10-24/building-research-partnerships-address-wildfire-risk-jackson-county-oregon)
+
+- The Distribution and Consequences of Natural Disasters: Evidence from U.S. Wildfire Victims (with Judson Boomhower, Jonathan M. Colmer, and John L. Voorheis)
+  - [NBER Working Paper (August 2026)](https://www.nber.org/papers/w35675) $\cdot$ [NBER Digest](https://www.nber.org/digest/202612/income-loss-following-destructive-us-wildfires) $\cdot$ [UCSD Today](https://today.ucsd.edu/story/wildfire-losses-have-lasting-economic-consequences-for-homeowners)
+
+- Heat Adaptation in Distance Running 
+  - [Working Paper (Dec 2026)](/pdf/running-hot.pdf) $\cdot$ [SSRN Working Paper (Dec 2026)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6906780) $\cdot$ [SWAP podcast (25 min mark)](https://open.spotify.com/episode/03z15CEvIHJUSfTx85xdIg)
+
+- Does Time Shift Behavior? The Clock- vs. Solar-time Tradeoff (with Severin Borenstein and Ed Rubin, under revision at the *Journal of Economic Behavior & Organization*)
+  - [Working Paper](/pdf/time-behavior.pdf) $\cdot$ [NBER Working Paper (March 2023)](https://www.nber.org/papers/w30999) $\cdot$ [Blog post](https://energyathaas.wordpress.com/2023/03/06/does-anybody-really-care-what-time-it-is/)
+
+- Is the Demand for Clean Air Too Low? Experimental Evidence from Delhi (with Michael Greenstone, Kenneth Lee, and Harshil Sahai)
+  - [Working Paper](/pdf/masks.pdf)
   
 ## Publications
 
@@ -50,28 +67,13 @@ toc: true
   - [Paper](http://www.pnas.org/content/114/8/1886.full)
   - Selected media:  [New York Times](https://www.nytimes.com/interactive/2017/06/22/climate/95-degree-day-maps.html) $\cdot$ [ARS Technica](https://arstechnica.com/science/2017/02/us-electric-grid-isnt-ready-to-handle-our-future-climate/)
 
-## Working papers
 
-- Incentivizing Self-Protection from Wildfires (with Judson Boomhower, Bob Horton, and Chris Mulverhill)
-  - [NBER Working Paper (September 2026)](https://www.nber.org/papers/w35764) $\cdot$ [J-PAL blog post](https://www.povertyactionlab.org/blog/5-10-24/building-research-partnerships-address-wildfire-risk-jackson-county-oregon)
 
-- The Distribution and Consequences of Natural Disasters: Evidence from U.S. Wildfire Victims (with Judson Boomhower, Jonathan M. Colmer, and John L. Voorheis)
-  - [NBER Working Paper (August 2026)](https://www.nber.org/papers/w35675) $\cdot$ [NBER Digest](https://www.nber.org/digest/202612/income-loss-following-destructive-us-wildfires) $\cdot$ [UCSD Today](https://today.ucsd.edu/story/wildfire-losses-have-lasting-economic-consequences-for-homeowners)
+<!-- ## Selected work in progress -->
 
-- Heat Adaptation in Distance Running 
-  - [Working Paper](/pdf/running-hot.pdf) $\cdot$ [SSRN Working Paper (June 2026)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6906780) $\cdot$ [SWAP podcast (25 min mark)](https://open.spotify.com/episode/03z15CEvIHJUSfTx85xdIg)
+<!-- - Labor Lock-in in the Fossil Fuel Industry (with Eva Lyubich and Katherine Wagner) -->
 
-- Does Time Shift Behavior? The Clock- vs. Solar-time Tradeoff (with Severin Borenstein and Ed Rubin, under revision at the *Journal of Economic Behavior & Organization*)
-  - [Working Paper](/pdf/time-behavior.pdf) $\cdot$ [NBER Working Paper (March 2023)](https://www.nber.org/papers/w30999) $\cdot$ [Blog post](https://energyathaas.wordpress.com/2023/03/06/does-anybody-really-care-what-time-it-is/)
-
-- Is the Demand for Clean Air Too Low? Experimental Evidence from Delhi (with Michael Greenstone, Kenneth Lee, and Harshil Sahai)
-  - [Working Paper](/pdf/masks.pdf)
-
-## Selected work in progress
-
-- Labor Lock-in in the Fossil Fuel Industry (with Eva Lyubich and Katherine Wagner)
-
-- Adaptation and Insurance in the Agriculture Sector (with Talha Naeem and Guglielmo Zappala)
+<!-- - Adaptation and Insurance in the Agriculture Sector (with Talha Naeem and Guglielmo Zappala) -->
 
 <!-- - Heat and Longevity (with Munir Squires) -->
 <!-- - Requiring Defensible Space (with Tamma Carleton and Robert Heilmeyr) -->
