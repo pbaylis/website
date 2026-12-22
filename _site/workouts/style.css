@@ -89,3 +89,6 @@ section + section { margin-top: 32px; }
 #toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 100px); max-width: 448px; margin: auto; padding: 14px 16px; background: var(--ink); color: #fff; border-radius: 6px; font-weight: 700; visibility: hidden; opacity: 0; transition: opacity .15s; }
 #toast.show { visibility: visible; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+.steps { margin: 0; padding-left: 1.3em; }
+.steps li + li { margin-top: 8px; }

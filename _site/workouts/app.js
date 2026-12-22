@@ -19,14 +19,15 @@ const save = (key, value) => {
 let workouts = [], problems = [];       // read from workouts.csv
 let history = load("history", []);      // finished sessions, newest first
 let active = load("active", null);      // the session in progress, if any
-let settings = load("settings", { relay: "", key: "" });
+// Strava keys, typed in once on this phone and never part of the site's files.
+let strava = load("strava", {});        // { id, secret, access, refresh, expires, name }
 let restEnds = 0;
 let view = { name: active ? "session" : "home" };
-let stravaState = "";                   // text shown in settings
+let stravaError = "";                   // shown in settings
 let sending = false;
 
 // Small helpers ----
-const directSync = () => !!(settings.relay && settings.key);
+const directSync = () => !!strava.refresh;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 const day = ms => new Date(ms).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
@@ -317,33 +318,64 @@ async function saveFile(content, name, type) {
 }
 
 // Direct Strava sync (optional) ----
-async function relay(path, body) {
+// Strava's API moves to a new address: it opens January 4, 2027, and this one stops June 1, 2027.
+const STRAVA_API = "https://www.strava.com/api/v3";
+const STRAVA_OAUTH = "https://www.strava.com/oauth";
+const appAddress = () => location.origin + location.pathname;
+
+async function stravaFetch(url, init) {
   let res;
-  try {
-    res = await fetch(settings.relay.replace(/\/+$/, "") + path, {
-      method: body ? "POST" : "GET",
-      headers: { Authorization: "Bearer " + settings.key, ...(body && { "Content-Type": "application/json" }) },
-      body: body && JSON.stringify(body)
-    });
-  } catch { throw new Error("Couldn't reach the Strava relay. Check your connection and the relay address in settings."); }
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `The relay returned an error (${res.status}).`);
-  return data;
+  try { res = await fetch(url, init); }
+  catch { throw new Error("Couldn't reach Strava. Check your connection and try again."); }
+  return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
 }
 
-function stravaFile(s) {
-  return {
-    version: "1.0",
-    start_time: new Date(s.started).toISOString(),
-    utc_offset: -new Date(s.started).getTimezoneOffset() * 60,
-    elapsed_time: s.seconds,
-    creator: { name: "Workouts" },
-    sets: setsInOrder(s).map(({ ex, log }) => ({
-      exercise_type: codesFor(ex.name).strava || "UNKNOWN",
-      ...(log.count != null && (ex.metres ? { distance: log.count } : ex.seconds ? { duration: log.count } : { repetitions: log.count })),
-      ...(log.weight > 0 && { weight: Math.round(log.weight * LB_TO_KG * 100) / 100 })
-    }))
-  };
+async function getToken(params) {
+  const { ok, status, data } = await stravaFetch(STRAVA_OAUTH + "/token", {
+    method: "POST", body: new URLSearchParams({ client_id: strava.id, client_secret: strava.secret, ...params })
+  });
+  if (!ok) throw new Error(status === 400 || status === 401
+    ? "Strava didn't accept the connection. Check the client ID and secret in Settings, then connect again."
+    : `Strava returned an error (${status}). Try again later.`);
+  // Strava can replace the refresh token each time, so always keep the newest.
+  strava = { ...strava, access: data.access_token, refresh: data.refresh_token, expires: data.expires_at, name: data.athlete?.firstname || strava.name || "" };
+  save("strava", strava);
+}
+
+async function stravaApi(path, body) {
+  if (!(strava.expires > Date.now() / 1000 + 300)) await getToken({ grant_type: "refresh_token", refresh_token: strava.refresh });
+  const { ok, status, data } = await stravaFetch(STRAVA_API + path, {
+    method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + strava.access }, body
+  });
+  if (ok) return data;
+  if (status === 401) throw new Error("Strava rejected the connection. Connect again in Settings.");
+  if (status === 402 || status === 403) throw new Error("Strava refused access. Its API needs an active Strava subscription.");
+  if (status === 429) throw new Error("Strava's request limit was reached. Try again in 15 minutes.");
+  throw new Error(`Strava returned an error (${status}): ${data.error || data.message || "no details"}`);
+}
+
+function connectStrava() {
+  const state = crypto.randomUUID();
+  save("oauth", state);
+  location.href = `${STRAVA_OAUTH}/authorize?` + new URLSearchParams({
+    client_id: strava.id, redirect_uri: appAddress(), response_type: "code", approval_prompt: "auto", scope: "read,activity:write", state
+  });
+}
+
+// Takes the address Strava sends you back to and swaps its one-time code for a connection.
+async function finishConnecting(address) {
+  stravaError = "";
+  try {
+    let q;
+    try { q = new URL(address).searchParams; } catch { throw new Error("That isn't the address Strava sent you to."); }
+    if (!q.get("state") || q.get("state") !== load("oauth", "")) throw new Error("That link has expired. Tap Connect Strava again.");
+    if (q.get("error")) throw new Error("Strava wasn't connected. Tap Connect Strava to try again.");
+    if (!(q.get("scope") || "").includes("activity:write")) throw new Error("The app needs permission to upload activities. Connect again and leave that box ticked.");
+    save("oauth", "");
+    await getToken({ grant_type: "authorization_code", code: q.get("code") });
+    toast("Strava is connected.");
+  } catch (e) { stravaError = e.message; }
+  go("settings");
 }
 
 const summaryText = s => exercisesOf(s).map(e => `${e.name}: ${describe(e)}${e.perSide ? " per side" : ""}${e.log.some(l => l.weight) ? ` (${e.weightLabel})` : ""}`).join("\n")
@@ -352,18 +384,25 @@ const summaryText = s => exercisesOf(s).map(e => `${e.name}: ${describe(e)}${e.p
 async function sendToStrava(id) {
   const s = history.find(h => h.id === id);
   if (!s || sending) return;
-  if (!settings.relay || !settings.key) { go("settings"); toast("Set up Strava first."); return; }
+  if (!directSync()) { go("settings"); toast("Connect Strava first."); return; }
   sending = true; s.error = ""; render();
   try {
     if (!s.uploadId) {
-      s.uploadId = (await relay("/upload", { id: s.id, name: s.name, description: summaryText(s), file: stravaFile(s) })).upload_id;
+      const form = new FormData();
+      const parts = { data_type: "fit", sport_type: "WeightTraining", name: s.name, description: summaryText(s), external_id: s.id };
+      for (const key in parts) form.set(key, parts[key]);
+      form.set("file", new File([fitFile(s)], s.id + ".fit"));
+      const sent = await stravaApi("/uploads", form);
+      s.uploadId = sent.id_str || String(sent.id);
       save("history", history);
     }
     for (let n = 0; n < 15 && !s.activityId; n++) {
       await new Promise(r => setTimeout(r, 1500));
-      const st = await relay("/upload/" + s.uploadId);
-      if (st.activity_id) s.activityId = st.activity_id;
-      else if (st.error) { s.uploadId = null; throw new Error("Strava said: " + st.error); }
+      const st = await stravaApi("/uploads/" + s.uploadId);
+      // "Duplicate" means Strava already has this workout, and it names the activity.
+      const existing = /duplicate/i.test(st.error || "") && st.error.match(/activities\/(\d+)/);
+      if (existing || st.activity_id) s.activityId = existing ? existing[1] : String(st.activity_id);
+      else if (st.error) { s.uploadId = null; throw new Error("Strava said: " + st.error.replace(/<[^>]*>/g, "")); }
     }
     if (s.activityId) toast("Sent to Strava.");
     else s.error = "Strava is still processing this. Check again in a minute.";
@@ -371,18 +410,6 @@ async function sendToStrava(id) {
   sending = false;
   save("history", history);
   render();
-}
-
-async function checkStrava() {
-  if (!settings.relay || !settings.key) { stravaState = ""; return; }
-  try {
-    const me = await relay("/me");
-    stravaState = me.connected ? `Connected${me.name ? " as " + me.name : ""}.` : "Not connected yet.";
-  } catch (e) { stravaState = e.message; }
-  if (view.name === "settings") {
-    const el = document.getElementById("strava-state");
-    if (el) el.textContent = stravaState;
-  }
 }
 
 // Screens ----
@@ -484,18 +511,33 @@ const screens = {
 
   settings: () => `
     <div class="bar"><h1>Settings</h1><button class="text" data-do="home">Back</button></div>
-    <section><details class="notes" ${directSync() || view.sync ? "open" : ""}><summary>Direct Strava sync (optional)</summary><div class="stack">
-      <p class="muted">Needs the relay from the setup guide and a Strava subscription. Without it, use Save .fit file on any finished workout.</p>
-      <label>Relay address<input id="relay" type="url" autocapitalize="off" autocorrect="off" placeholder="https://workouts.yourname.workers.dev" value="${esc(settings.relay)}"></label>
-      <label>App key<input id="key" type="password" autocomplete="off" value="${esc(settings.key)}"></label>
-      <p id="strava-state" class="muted">${esc(stravaState)}</p>
+    <section class="stack"><h2>Strava</h2>
+      ${stravaError ? `<p class="error">${esc(stravaError)}</p>` : ""}
+      ${directSync() ? `<p>Connected${strava.name ? " as " + esc(strava.name) : ""}. Finished workouts have a Send to Strava button.</p>
+      <button class="button secondary" data-do="disconnect">Disconnect</button>` : `
+      <p class="muted">Send workouts to Strava with one tap. This needs a Strava subscription.</p>
+      <ol class="steps">
+        <li>Open <a href="https://www.strava.com/settings/api" target="_blank" rel="noopener">strava.com/settings/api</a> and create an app. For Authorization Callback Domain, enter <strong>${esc(location.hostname)}</strong>.</li>
+        <li>Copy its client ID and client secret here. They're saved only on this phone.</li>
+        <li>Tap Connect Strava and leave the upload box ticked.</li>
+      </ol>
+      <label>Client ID<input id="client-id" inputmode="numeric" autocomplete="off" value="${esc(strava.id)}"></label>
+      <label>Client secret<input id="client-secret" type="password" autocomplete="off" value="${esc(strava.secret)}"></label>
       <button class="button primary" data-do="connect">Connect Strava</button>
-    </div></details></section>
+      ${load("oauth", "") ? `<label>If you didn't come back here connected, paste the address Strava sent you to<input id="return-address" type="url" autocapitalize="off" autocorrect="off"></label>
+      <button class="button secondary" data-do="finish-connect">Finish connecting</button>` : ""}`}
+    </section>
     <section class="stack"><h2>Backup</h2>
       <p class="muted">Your history lives only on this phone. Save a copy now and then.</p>
       <button class="button secondary" data-do="export">Save backup file</button>
       <label class="button secondary">Restore from backup<input id="import" type="file" accept="application/json,.json" hidden></label>
-    </section>`
+    </section>`,
+
+  // Shown if Strava's sign-in returned to a browser window that doesn't share the app's storage.
+  handoff: () => `
+    <div class="bar"><h1>Almost connected</h1></div>
+    <div class="stack"><p>Copy this address, go back to the Workouts app, and paste it in Settings under Strava.</p>
+      <button class="button primary" data-do="copy-address">Copy address</button></div>`
 };
 
 function render() {
@@ -523,7 +565,7 @@ function finishAndSave(send) {
 
 const actions = {
   home: () => go("home"),
-  settings: () => { go("settings"); checkStrava(); },
+  settings: () => go("settings"),
   start: d => start(d.id),
   resume: () => { go("session"); keepAwake(); },
   detail: d => go("detail", { id: d.id }),
@@ -553,12 +595,18 @@ const actions = {
     if (!view.confirm) { view.confirm = true; render(); return; }
     history = history.filter(h => h.id !== d.id); save("history", history); go("home");
   },
-  connect: async () => {
-    settings = { relay: document.getElementById("relay").value.trim(), key: document.getElementById("key").value.trim() };
-    save("settings", settings);
-    if (!settings.relay || !settings.key) { toast("Fill in the relay address and app key."); return; }
-    try { location.href = (await relay("/connect", {})).url; } catch (e) { toast(e.message); }
+  connect: () => {
+    strava = { id: document.getElementById("client-id").value.trim(), secret: document.getElementById("client-secret").value.trim() };
+    save("strava", strava);
+    if (!strava.id || !strava.secret) { toast("Fill in the client ID and client secret."); return; }
+    connectStrava();
   },
+  "finish-connect": () => finishConnecting(document.getElementById("return-address").value.trim()),
+  "copy-address": async () => {
+    try { await navigator.clipboard.writeText(view.address); toast("Address copied."); }
+    catch { toast("Your browser blocked copying."); }
+  },
+  disconnect: () => { strava = { id: strava.id, secret: strava.secret }; save("strava", strava); render(); toast("Disconnected on this phone."); },
   export: () => saveFile(JSON.stringify({ history }, null, 2), `workouts-${new Date().toISOString().slice(0, 10)}.json`, "application/json")
 };
 
@@ -584,10 +632,7 @@ app.addEventListener("change", async e => {
     } catch { toast("That isn't a backup file from this app."); }
   }
 });
-document.addEventListener("visibilitychange", () => {
-  keepAwake();
-  if (document.visibilityState === "visible" && view.name === "settings") checkStrava();
-});
+document.addEventListener("visibilitychange", keepAwake);
 
 // Start up ----
 (async () => {
@@ -595,7 +640,11 @@ document.addEventListener("visibilitychange", () => {
     const res = await fetch("workouts.csv");
     if (res.ok) ({ workouts, problems } = readCsv(await res.text()));
   } catch {}
-  render();
+  const address = location.href, returned = new URL(address).searchParams;
+  if (returned.get("state")) {
+    window.history.replaceState(null, "", location.pathname);   // take the one-time code out of the address bar
+    if (load("oauth", "")) await finishConnecting(address); else go("handoff", { address });
+  } else render();
   keepAwake();
   navigator.storage?.persist?.();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

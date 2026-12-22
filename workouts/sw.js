@@ -1,7 +1,7 @@
 // The app opens instantly from its saved copy, which is refreshed in the background.
 // workouts.csv is different: it's fetched first, so new workouts show up right away.
 // With no signal, or after 2 seconds of a slow one, the saved copy is used.
-const CACHE = "workouts-v4";
+const CACHE = "workouts-v5";
 const FILES = ["./", "app.js", "style.css", "codes.js", "workouts.csv", "manifest.webmanifest", "font-500.woff2", "font-700.woff2", "icon-192.png"];
 
 self.addEventListener("install", e => {
@@ -18,7 +18,7 @@ self.addEventListener("fetch", e => {
   e.respondWith(caches.open(CACHE).then(async cache => {
     const saved = await cache.match(e.request, { ignoreSearch: true });
     const fresh = fetch(e.request, { cache: "no-cache" }).then(r => {
-      if (r.ok) cache.put(e.request, r.clone());
+      if (r.ok && !new URL(e.request.url).search) cache.put(e.request, r.clone());
       return r;
     });
     if (!saved) return fresh;
