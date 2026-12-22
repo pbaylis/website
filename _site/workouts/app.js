@@ -476,7 +476,7 @@ const screens = {
       ${s.activityId ? `<a class="button primary" href="https://www.strava.com/activities/${esc(s.activityId)}" target="_blank" rel="noopener">View on Strava</a>`
         : !directSync() ? "" : `<button class="button primary" data-do="send" data-id="${s.id}" ${sending ? "disabled" : ""}>${sending ? "Sending to Strava" : s.uploadId ? "Check Strava again" : "Send to Strava"}</button>`}
       <button class="button ${directSync() || s.activityId ? "secondary" : "primary"}" data-do="fit" data-id="${s.id}">Save .fit file</button>
-      ${directSync() || s.activityId ? "" : `<a class="button secondary" href="https://www.strava.com/upload/select" target="_blank" rel="noopener">Open Strava upload page</a>`}
+      ${directSync() || s.activityId ? "" : `<a class="button secondary" data-do="copy" data-id="${s.id}" href="https://www.strava.com/upload/select" target="_blank" rel="noopener">Copy summary and open Strava</a>`}
       <button class="button secondary" data-do="copy" data-id="${s.id}">Copy summary</button>
       <button class="text danger" data-do="delete" data-id="${s.id}">${view.confirm ? "Tap again to delete from this phone" : "Delete workout"}</button>
     </div>`;
@@ -546,7 +546,7 @@ const actions = {
     saveFile(fitFile(s), `${slug(s.name)}-${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}.fit`, "application/octet-stream");
   },
   copy: async d => {
-    try { await navigator.clipboard.writeText(summaryText(history.find(h => h.id === d.id))); toast("Summary copied."); }
+    try { await navigator.clipboard.writeText(summaryText(history.find(h => h.id === d.id))); toast("Summary copied. Paste it into the Strava description."); }
     catch { toast("Your browser blocked copying."); }
   },
   delete: d => {
