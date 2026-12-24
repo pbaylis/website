@@ -20,7 +20,7 @@ export const CODES = [
   [["lat pulldown"], [21, 13]],
   [["single leg hip thrust"], [10, 31], "DUMBBELL_SINGLE_LEG_HIP_THRUST"],
   [["hip thrust"], [10, 1]],
-  [["glute bridge","hip raise"], [10, 11]],
+  [["glute bridge","hip raise","hamstring bridge"], [10, 11]],
   [["single leg glute bridge"], [10, 30]],
   [["clamshell"], [10, 44]],
   [["plank"], [19, 43], "PLANK_GENERIC"],

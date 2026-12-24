@@ -110,6 +110,7 @@ function readCsv(text) {
   if (missing.length) return { workouts: [], problems: [`The first row needs these column names: ${missing.join(", ")}.`] };
 
   const found = [], problems = [];
+  let previous;
   rows.forEach((cells, n) => {
     if (!cells.some(Boolean)) return;
     const row = Object.fromEntries(columns.map((c, i) => [c, cells[i] || ""]));
@@ -140,12 +141,18 @@ function readCsv(text) {
     if (row.step && !(+row.step > 0)) return problem(`step should be a number above 0, not "${row.step}".`);
 
     const ex = {
-      name: row.exercise, cue: row.cue || "", sets,
+      name: row.exercise.replace(/^\/\s*/, ""), cue: row.cue || "", sets,
       [kind]: [+t[1], +(t[2] || t[1])].sort((a, b) => a - b),
       perSide: /^(y|yes|true|1|x)$/i.test(row.per_side || ""),
       body, weight: body || !row.weight ? null : +row.weight,
       weightLabel: row.weight_label || "lb", step: +row.step || 5
     };
+    // "/ Name" is something to do instead of the exercise in the row above.
+    if (row.exercise.startsWith("/")) {
+      if (previous) previous.alt = ex; else problem("an alternative needs an exercise in the row above it.");
+      return;
+    }
+    previous = ex;
     // Rows sharing a group are alternated as a superset; no group means straight sets.
     const group = row.group && w.groups.find(g => g.name === row.group);
     if (group) group.exercises.push(ex); else w.groups.push({ name: row.group || "", exercises: [ex] });
@@ -157,6 +164,15 @@ function readCsv(text) {
 }
 
 // Session ----
+// Empty sets for an exercise, filled in with what you did last time.
+function newLog(ex) {
+  const last = lastTime(ex);
+  return Array.from({ length: ex.sets }, (_, i) => {
+    const prev = last && (last.log[i] || last.log.at(-1));
+    return { weight: prev ? prev.weight : ex.weight, count: prev ? prev.count : range(ex)[0], done: false };
+  });
+}
+
 function start(id) {
   const plan = workouts.find(w => w.id === id);
   active = {
@@ -164,13 +180,7 @@ function start(id) {
     rest: plan.rest, notes: plan.notes,
     groups: plan.groups.map(g => ({
       name: g.name,
-      exercises: g.exercises.map(ex => {
-        const last = lastTime(ex);
-        return { ...ex, log: Array.from({ length: ex.sets }, (_, i) => {
-          const prev = last && (last.log[i] || last.log.at(-1));
-          return { weight: prev ? prev.weight : ex.weight, count: prev ? prev.count : range(ex)[0], done: false };
-        }) };
-      })
+      exercises: g.exercises.map(ex => ({ ...ex, log: newLog(ex) }))
     }))
   };
   save("active", active);
@@ -200,6 +210,14 @@ function changeSet(path, field, value) {
   ex.log[i][field] = field === "count" && number != null ? Math.round(number) : number;
   // A new weight carries forward to the sets you haven't done yet.
   if (field === "weight") ex.log.slice(i + 1).forEach(l => { if (!l.done) l.weight = number; });
+  save("active", active);
+}
+
+// Trades an exercise for its alternative, for the rest of this workout.
+function swapExercise(path) {
+  const [g, e] = path.split(".").map(Number);
+  const { alt, log, ...ex } = active.groups[g].exercises[e];
+  active.groups[g].exercises[e] = { ...alt, alt: ex, log: newLog(alt) };
   save("active", active);
 }
 
@@ -456,7 +474,7 @@ const screens = {
         const last = lastTime(ex), topped = toppedOut(ex) && ex.log.every(l => !l.done);
         const up = topped && last.log.every(l => l.weight != null) ? Math.max(...last.log.map(l => l.weight)) + ex.step : null;
         return `<div class="exercise">
-          <div class="head"><h3>${esc(ex.name)}</h3><span class="target">${target(ex)}</span></div>
+          <div class="head"><h3>${esc(ex.name)}${ex.alt && ex.log.every(l => !l.done) ? ` / <button class="swap" data-do="swap" data-path="${gi}.${ei}" aria-label="Do ${esc(ex.alt.name)} instead">${esc(ex.alt.name)}</button>` : ""}</h3><span class="target">${target(ex)}</span></div>
           <p class="muted">${esc(ex.cue)}</p>
           ${last ? `<p class="last">Last time: ${describe(last)}</p>` : ""}
           ${topped && ex.body ? `<p class="hint">You hit the top of the range. Time for a harder version.</p>` : ""}
@@ -554,7 +572,7 @@ function finishAndSave(send) {
   session.seconds = Math.round(minutes * 60);
   session.note = document.getElementById("note").value.trim();
   session.groups = active.groups
-    .map(g => ({ ...g, exercises: g.exercises.map(e => ({ ...e, log: e.log.filter(l => l.done) })).filter(e => e.log.length) }))
+    .map(g => ({ ...g, exercises: g.exercises.map(({ alt, ...e }) => ({ ...e, log: e.log.filter(l => l.done) })).filter(e => e.log.length) }))
     .filter(g => g.exercises.length);
   if (!save("history", [session, ...history])) return;   // keep the workout open if it couldn't be saved
   history = [session, ...history];
@@ -570,6 +588,7 @@ const actions = {
   resume: () => { go("session"); keepAwake(); },
   detail: d => go("detail", { id: d.id }),
   step: d => { const { log } = setAt(d.path); changeSet(d.path, d.field, (log[d.field] ?? 0) + +d.by); render(); },
+  swap: d => { swapExercise(d.path); render(); },
   toggle: d => { toggleSet(d.path); render(); },
   raise: d => { const { ex } = setAt(d.path); ex.log.forEach(l => { l.weight = +d.weight; l.count = range(ex)[0]; }); save("active", active); render(); },
   "more-rest": () => { restEnds += 30000; drawDock(); },

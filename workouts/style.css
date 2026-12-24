@@ -92,3 +92,4 @@ section + section { margin-top: 32px; }
 
 .steps { margin: 0; padding-left: 1.3em; }
 .steps li + li { margin-top: 8px; }
+.swap { display: inline; min-height: 44px; padding: 6px 0; font-weight: 700; color: var(--steel); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
